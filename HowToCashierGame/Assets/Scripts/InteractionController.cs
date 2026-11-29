@@ -116,7 +116,7 @@ public class InteractionController : MonoBehaviour
                 case PaymentMethod.Cash:
                     //Debug.Log("Is the Button Interactuable: " + allBagged);
                     checkoutbutton.interactable = allBagged;
-                            //cashHandler.GetCorrectChangeGiven();
+                            cashHandler.GetIsCustomerReady();
                     break;  
             }
         }

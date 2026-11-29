@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public SettingsScript mouseSensitivity;
     public MenuPulloutScript isMenuOpen;
     public DayScript dayScript;
+    public CashHandler cashHandler;
 
     private bool isAtRegister = false;
     public static PlayerController instance
@@ -62,7 +63,7 @@ public class PlayerController : MonoBehaviour
 
     public void Update()
     {
-        if (IsGamePaused.GetPauseState() == false)
+        if (IsGamePaused.GetPauseState() == false && !cashHandler.GetGettingChange())
         {
             if (currentCam == -1)
             {
@@ -131,22 +132,25 @@ public class PlayerController : MonoBehaviour
                     }
                     else
                     {
-                        RaycastHit hit;
-                        CameraTransitionButton button = null;
-                        if (Physics.Raycast(clickRay, out hit, 100f, LayerMask.GetMask("UI", "Items", "GhostItems")))
+                        if (!cashHandler.GetGettingChange())
                         {
-                            GameObject obj = hit.collider.gameObject;
-                            button = obj.GetComponent<CameraTransitionButton>();
-                        }
-                        for (var i = 0; i < cameraTransitionButtons.Length; i++)
-                        {
-                            if (cameraTransitionButtons[i] == button)
+                            RaycastHit hit;
+                            CameraTransitionButton button = null;
+                            if (Physics.Raycast(clickRay, out hit, 100f, LayerMask.GetMask("UI", "Items", "GhostItems")))
                             {
-                                cameraTransitionButtons[i].TryMouseEnter();
+                                GameObject obj = hit.collider.gameObject;
+                                button = obj.GetComponent<CameraTransitionButton>();
                             }
-                            else
+                            for (var i = 0; i < cameraTransitionButtons.Length; i++)
                             {
-                                cameraTransitionButtons[i].TryMouseExit();
+                                if (cameraTransitionButtons[i] == button)
+                                {
+                                    cameraTransitionButtons[i].TryMouseEnter();
+                                }
+                                else
+                                {
+                                    cameraTransitionButtons[i].TryMouseExit();
+                                }
                             }
                         }
                     }
