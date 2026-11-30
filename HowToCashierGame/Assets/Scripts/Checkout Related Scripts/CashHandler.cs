@@ -1,8 +1,8 @@
-using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CashHandler : MonoBehaviour
 {
@@ -21,13 +21,14 @@ public class CashHandler : MonoBehaviour
 
     private List<GameObject> CashObjects = new List<GameObject>();
 
-    public UnityEngine.UI.Button grabCashButton;
-    public UnityEngine.UI.Button grabChangeButton;
-    public UnityEngine.UI.Button giveChangeButton;
-    public UnityEngine.UI.Button enterChangeButton;
+    public Button grabCashButton;
+    public Button grabChangeButton;
+    public Button giveChangeButton;
+    public Button enterChangeButton;
 
     public TextMeshPro givenCashText;
     public TextMeshProUGUI currentChangeAmount;
+    public TextMeshProUGUI baseChangeAmount;
 
     public GameObject Cash;
     public GameObject ChangePanel;
@@ -38,16 +39,16 @@ public class CashHandler : MonoBehaviour
     private bool gettingChange = false;
     private bool isChangeAmountCorrect = false;
     private bool customerReadyForCheckout = false;
+    private bool hasGivenChange = false;
 
+    private int enteredCents = 0;
 
     float totalPrice;
     float givenPrice;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
+    float ChangeDue;
 
     void Start()
     {
-
         SpawnPositions[0] = SpawnPos1;
         SpawnPositions[1] = SpawnPos2;
         SpawnPositions[2] = SpawnPos3;
@@ -59,6 +60,8 @@ public class CashHandler : MonoBehaviour
         givenCashText.gameObject.SetActive(false);
         currentChangeAmount.gameObject.SetActive(false);
 
+        baseChangeAmount.text = "$0.00";
+
         grabCashButton.gameObject.SetActive(false);
         grabCashButton.interactable = false;
 
@@ -68,39 +71,49 @@ public class CashHandler : MonoBehaviour
         giveChangeButton.gameObject.SetActive(false);
         giveChangeButton.interactable = false;
 
+        ChangeDue = 0;
         givenPrice = 0;
         totalPrice = 0;
     }
 
-    // Update is called once per frame
     void Update()
     {
-
         CheckCanGrabCashStatus();
+
         if (hasGrabbedCash)
         {
             grabCashButton.gameObject.SetActive(false);
             grabCashButton.interactable = false;
         }
+
         if (canGetChange)
         {
             grabChangeButton.gameObject.SetActive(true);
             grabChangeButton.interactable = true;
         }
+        if (gettingChange)
+        {
+            grabChangeButton.gameObject.SetActive(false);
+            grabChangeButton.interactable = false;
+        }
+        if (hasGivenChange)
+        {
+            giveChangeButton.gameObject.SetActive(false);
+            giveChangeButton.interactable = false;
+        }
         if (isChangeAmountCorrect)
         {
             giveChangeButton.gameObject.SetActive(true);
             giveChangeButton.interactable = true;
+
+            ChangePanel.SetActive(false);
         }
     }
 
     public void SetTotalPrice(float Total)
     {
         totalPrice = Total;
-        //Debug.Log("Total Price To Pay: " + (float)InteractionController.instance.Total / 100);
     }
-
-
 
     public void CheckCanGrabCashStatus()
     {
@@ -109,17 +122,19 @@ public class CashHandler : MonoBehaviour
         if (currentCustomer == null)
             return;
 
-        CustomerBehavior customerBehavior = currentCustomer.GetComponent<CustomerBehavior>();
+        CustomerBehavior customerBehavior =
+            currentCustomer.GetComponent<CustomerBehavior>();
 
-        if (checkoutBag.GetCustomerReadyToPay() && customerBehavior.paymentMethod == PaymentMethod.Cash)
+        if (checkoutBag.GetCustomerReadyToPay()
+            && customerBehavior.paymentMethod == PaymentMethod.Cash)
         {
             if (HasNotCreatedStack)
             {
                 CreateCashStack();
             }
+
             grabCashButton.interactable = true;
             grabCashButton.gameObject.SetActive(true);
-
         }
     }
 
@@ -127,115 +142,176 @@ public class CashHandler : MonoBehaviour
     {
         if (totalPrice < 10)
         {
-            Debug.Log("A Cash Object has Been Added");
-            GameObject CashItem = Instantiate(Cash, SpawnPositions[0].position, SpawnPositions[0].rotation, CashHolder);
-            CashObjects.Add(CashItem);
-            givenPrice = 10f;
+            GameObject cashItem = Instantiate(
+                Cash,
+                SpawnPositions[0].position,
+                SpawnPositions[0].rotation,
+                CashHolder);
 
+            CashObjects.Add(cashItem);
+            givenPrice = 10f;
         }
         else if (totalPrice >= 10 && totalPrice < 20)
         {
             for (int i = 0; i < 2; i++)
             {
-                GameObject CashItem = Instantiate(Cash, SpawnPositions[i].position, SpawnPositions[i].rotation, CashHolder);
-                CashObjects.Add(CashItem);
+                GameObject cashItem = Instantiate(
+                    Cash,
+                    SpawnPositions[i].position,
+                    SpawnPositions[i].rotation,
+                    CashHolder);
+
+                CashObjects.Add(cashItem);
             }
-            Debug.Log("2 Cash Objects has Been Added");
+
             givenPrice = 20f;
         }
         else if (totalPrice >= 20 && totalPrice < 30)
         {
             for (int i = 0; i < 3; i++)
             {
-                GameObject CashItem = Instantiate(Cash, SpawnPositions[i].position, SpawnPositions[i].rotation, CashHolder);
-                CashObjects.Add(CashItem);
+                GameObject cashItem = Instantiate(
+                    Cash,
+                    SpawnPositions[i].position,
+                    SpawnPositions[i].rotation,
+                    CashHolder);
+
+                CashObjects.Add(cashItem);
             }
-            Debug.Log("3 Cash Objects has Been Added");
+
             givenPrice = 30f;
         }
         else if (totalPrice >= 30 && totalPrice < 40)
         {
             for (int i = 0; i < 4; i++)
             {
-                GameObject CashItem = Instantiate(Cash, SpawnPositions[i].position, SpawnPositions[i].rotation, CashHolder);
-                CashObjects.Add(CashItem);
+                GameObject cashItem = Instantiate(
+                    Cash,
+                    SpawnPositions[i].position,
+                    SpawnPositions[i].rotation,
+                    CashHolder);
+
+                CashObjects.Add(cashItem);
             }
-            Debug.Log("4 Cash Objects has Been Added");
+
             givenPrice = 40f;
         }
         else if (totalPrice >= 40 && totalPrice < 50)
         {
             for (int i = 0; i < SpawnPositions.Length; i++)
             {
-                GameObject CashItem = Instantiate(Cash, SpawnPositions[i].position, SpawnPositions[i].rotation, CashHolder);
-                CashObjects.Add(CashItem);
+                GameObject cashItem = Instantiate(
+                    Cash,
+                    SpawnPositions[i].position,
+                    SpawnPositions[i].rotation,
+                    CashHolder);
+
+                CashObjects.Add(cashItem);
             }
-            Debug.Log("5 Cash Objects has Been Added");
+
             givenPrice = 50f;
         }
         else
         {
             for (int i = 0; i < SpawnPositions.Length; i++)
             {
-                GameObject CashItem = Instantiate(Cash, SpawnPositions[i].position, SpawnPositions[i].rotation, CashHolder);
-                CashObjects.Add(CashItem);
+                GameObject cashItem = Instantiate(
+                    Cash,
+                    SpawnPositions[i].position,
+                    SpawnPositions[i].rotation,
+                    CashHolder);
+
+                CashObjects.Add(cashItem);
             }
+
             givenPrice = totalPrice + 10f;
         }
 
         givenCashText.gameObject.SetActive(true);
-        givenCashText.SetText("$" + givenPrice);
+        givenCashText.text = "$" + givenPrice.ToString("F2");
+
+        ChangeDue = (float)Math.Round(givenPrice - totalPrice, 2);
+
+        Debug.Log("Change Due: $" + ChangeDue.ToString("F2"));
 
         HasNotCreatedStack = false;
     }
 
-
-
     public void RemoveCashStack()
     {
         givenCashText.gameObject.SetActive(false);
-        for(int i = 0; i < CashObjects.Count; i++)
+
+        foreach (GameObject cashObject in CashObjects)
         {
-            Destroy(CashObjects[i]);
+            Destroy(cashObject);
         }
+
         CashObjects.Clear();
+
         hasGrabbedCash = true;
         canGetChange = true;
     }
 
-
     public void OpenChangePanel()
     {
         ChangePanel.SetActive(true);
+
         gettingChange = true;
 
-        grabChangeButton.gameObject.SetActive(false);
-        grabChangeButton.interactable = false;
+        ClearChange();
     }
 
+    public void ChangeCalculatorMethod(string number)
+    {
+        int digit = int.Parse(number);
 
+        enteredCents = (enteredCents * 10) + digit;
+
+        float displayAmount = enteredCents / 100f;
+
+        baseChangeAmount.gameObject.SetActive(false);
+        currentChangeAmount.gameObject.SetActive(true);
+
+        currentChangeAmount.text = "$" + displayAmount.ToString("F2");
+
+        Debug.Log("Current Change Entered: " + displayAmount.ToString("F2"));
+    }
 
     public void CheckCorrectChange()
     {
-        /*
-        if (currentChangeAmount.text.Equals(givenCashText.text))
+        float enteredAmount = enteredCents / 100f;
+
+        if (Mathf.Abs(enteredAmount - ChangeDue) < 0.01f)
         {
-            //Play Sound Effect
             isChangeAmountCorrect = true;
+
+            Debug.Log("Correct Change");
         }
-        */
-        isChangeAmountCorrect = true; //Just For testing
-        ChangePanel.SetActive(false);
-    }
-    public void ClearChange()
-    {
-        currentChangeAmount.SetText("0.00");
+        else
+        {
+            Debug.Log(
+                $"Incorrect Change. Entered: {enteredAmount:F2} Expected: {ChangeDue:F2}"
+            );
+        }
     }
 
+    public void ClearChange()
+    {
+        enteredCents = 0;
+
+        currentChangeAmount.text = "";
+        currentChangeAmount.gameObject.SetActive(false);
+
+        baseChangeAmount.text = "$0.00";
+        baseChangeAmount.gameObject.SetActive(true);
+    }
 
     public void GiveChangeBack()
     {
+        hasGivenChange = true;
         customerReadyForCheckout = true;
+
+        InteractionController.instance.UpdateCost();
     }
 
     public bool GetGettingChange()
@@ -245,6 +321,38 @@ public class CashHandler : MonoBehaviour
 
     public bool GetIsCustomerReady()
     {
+
         return customerReadyForCheckout;
+    }
+
+    public void ResetAll()
+    {
+        HasNotCreatedStack = true;
+        hasGrabbedCash = false;
+        canGetChange = false;
+        gettingChange = false;
+        isChangeAmountCorrect = false;
+        customerReadyForCheckout = false;
+        hasGivenChange = false;
+
+        ChangePanel.SetActive(false);
+
+        givenCashText.gameObject.SetActive(false);
+        currentChangeAmount.gameObject.SetActive(false);
+
+        baseChangeAmount.text = "$0.00";
+
+        grabCashButton.gameObject.SetActive(false);
+        grabCashButton.interactable = false;
+
+        grabChangeButton.gameObject.SetActive(false);
+        grabChangeButton.interactable = false;
+
+        giveChangeButton.gameObject.SetActive(false);
+        giveChangeButton.interactable = false;
+
+        ChangeDue = 0;
+        givenPrice = 0;
+        totalPrice = 0;
     }
 }
