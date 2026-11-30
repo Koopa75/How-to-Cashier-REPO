@@ -27,6 +27,7 @@ public class CashHandler : MonoBehaviour
     public Button enterChangeButton;
 
     public TextMeshPro givenCashText;
+    public TextMeshProUGUI dueCashText;
     public TextMeshProUGUI currentChangeAmount;
     public TextMeshProUGUI baseChangeAmount;
 
@@ -61,6 +62,7 @@ public class CashHandler : MonoBehaviour
         currentChangeAmount.gameObject.SetActive(false);
 
         baseChangeAmount.text = "$0.00";
+        dueCashText.text = "$0.00";
 
         grabCashButton.gameObject.SetActive(false);
         grabCashButton.interactable = false;
@@ -231,7 +233,7 @@ public class CashHandler : MonoBehaviour
         givenCashText.text = "$" + givenPrice.ToString("F2");
 
         ChangeDue = (float)Math.Round(givenPrice - totalPrice, 2);
-
+        dueCashText.text = "$" + ChangeDue.ToString("F2");
         Debug.Log("Change Due: $" + ChangeDue.ToString("F2"));
 
         HasNotCreatedStack = false;

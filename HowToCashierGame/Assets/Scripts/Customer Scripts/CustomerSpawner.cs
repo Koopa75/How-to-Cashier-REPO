@@ -68,8 +68,7 @@ public class CustomerSpawner : MonoBehaviour
         Customer.transform.SetParent(CustomerHolder);
 
         CustomerBehavior customerBehavior = Customer.GetComponent<CustomerBehavior>();
-        customerBehavior.paymentMethod = PaymentMethod.Cash;
-            //choosePaymentMethod.ChoosePaymentType();
+        customerBehavior.paymentMethod = choosePaymentMethod.ChoosePaymentType();
 
         Vector3 MoveToPos = GetLinePosition(CurrentCustomers.Count);
         customerBehavior.JoinLine(MoveToPos, moveInSpeed);
