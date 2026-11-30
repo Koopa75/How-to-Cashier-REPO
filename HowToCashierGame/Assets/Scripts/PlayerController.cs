@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
     public MenuPulloutScript isMenuOpen;
     public DayScript dayScript;
     public CashHandler cashHandler;
+    public CustomerDialougeScript customerDialougeScript;
+    public bool hasUpdatedText = false;
 
     private bool isAtRegister = false;
     public static PlayerController instance
@@ -57,6 +59,7 @@ public class PlayerController : MonoBehaviour
                 {
                     transform.position = new Vector3(-1.2f, 0.9f, -3.6f);
                 }
+
             }
         }
     }
@@ -116,6 +119,12 @@ public class PlayerController : MonoBehaviour
             {
                 if (!dayScript.GetIsDayOver())
                 {
+                    if (!hasUpdatedText)
+                    {
+                        customerDialougeScript.updateText();
+                        customerDialougeScript.CallCoroutine();
+                        hasUpdatedText = true;
+                    }
                     Vector2 mousePos = Mouse.current.position.ReadValue();
                     Ray clickRay = mainCamera.ScreenPointToRay(mousePos);
                     if (holding != null)
@@ -197,7 +206,7 @@ public class PlayerController : MonoBehaviour
         {
             freeRoamCamRot = 180f;
             freeRoamCamTilt = 0f;
-            
+
             mainCamera.transform.SetParent(transform);
             mainCamera.transform.localPosition = Vector3.up * 0.55f;
             mainCamera.transform.localRotation = Quaternion.identity;

@@ -13,6 +13,7 @@ public class InteractionController : MonoBehaviour
     public CustomerSpawner removeCustomer;
     public CardHandler cardHandler;
     public CashHandler cashHandler;
+    public CustomerDialougeScript customerSpeech;
 
 
     public AudioSource checkoutSound;
@@ -139,7 +140,6 @@ public class InteractionController : MonoBehaviour
            
                 checkoutSound.volume = checkoutSoundVolume.CheckSoundEffectSliderValue() * checkoutSoundVolume.CheckMasterSliderValue();
                 // code for customer paying cost of item
-                checkoutSound.time = 1.5f;
                 checkoutSound.Play();
             }
         }
@@ -148,8 +148,6 @@ public class InteractionController : MonoBehaviour
         cardHandler.SetHasSwiped(false);
         cashHandler.ResetAll();
         removeCustomer.RemoveCustomer();
-        cardHandler.DisableCard();
-
         CustomersServed++;
         CustomersServedText.SetText("Customers Served: " + CustomersServed);
 
@@ -171,8 +169,9 @@ public class InteractionController : MonoBehaviour
     IEnumerator ItemSpawnCountdown(float timeBeforeSpawn)
     {
         yield return new WaitForSeconds(timeBeforeSpawn);
-
+        customerSpeech.updateText();
         SpawnNewItems();
+        customerSpeech.CallCoroutine();
     }
 
 

@@ -156,5 +156,6 @@ public class CardHandler : MonoBehaviour
     public void SetHasSwiped(bool didSwipe)
     {
         hasSwiped = didSwipe;
+        customerCard.SetActive(false);
     }
 }
