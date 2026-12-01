@@ -22648,6 +22648,7 @@ GameObject:
   m_Component:
   - component: {fileID: 814784353}
   - component: {fileID: 814784352}
+  - component: {fileID: 814784354}
   m_Layer: 0
   m_Name: Interaction Controller
   m_TagString: Untagged
@@ -22700,6 +22701,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &814784354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 814784351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fa37f2d67c3454999aa6eb5fed209e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentDay: 0
 --- !u!1 &815237151
 GameObject:
   m_ObjectHideFlags: 0
@@ -47455,6 +47469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   atRegisterChecker: {fileID: 402508393}
   customerCountRetrieve: {fileID: 814784352}
+  advancingDay: {fileID: 814784354}
   dayTime: {fileID: 2133993828}
   overallLetterGrade: {fileID: 351857404}
   customerRankCount: {fileID: 254772486}
@@ -47462,7 +47477,7 @@ MonoBehaviour:
   MrCentMessage: {fileID: 1137151111}
   GameOverPanel: {fileID: 2079657629}
   MrCentReactionImage: {fileID: 1709600993}
-  dayTimer: 180
+  dayTimer: 5
   coolImage: {fileID: 2800000, guid: 3e6e53198e1946b438ade387d5d3cadf, type: 3}
   proudImage: {fileID: 2800000, guid: baf7ccbaefe57f64d84495616c031ce5, type: 3}
   voiceLines:

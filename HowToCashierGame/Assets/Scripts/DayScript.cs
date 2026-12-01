@@ -11,6 +11,7 @@ public class DayScript : MonoBehaviour
 {
     public PlayerController atRegisterChecker;
     public InteractionController customerCountRetrieve;
+    public DayoftheWeek advancingDay;
 
     public TextMeshProUGUI dayTime;
     public TextMeshProUGUI overallLetterGrade;
@@ -20,6 +21,8 @@ public class DayScript : MonoBehaviour
     public GameObject GameOverPanel;
     public RawImage MrCentReactionImage;
     public int dayTimer = 300;
+
+    private bool hasAdvancedDay = false;
 
     public Texture coolImage;
     public Texture proudImage;
@@ -94,8 +97,18 @@ public class DayScript : MonoBehaviour
         {
             GameOverPanel.SetActive(true);
             isDayOver = true;
+            if (!hasAdvancedDay)
+            {
+                NextDay();
+                hasAdvancedDay = true;
+            }
             GetReport();
         }
+    }
+
+    public void NextDay()
+    {
+        advancingDay.AdvanceDay();
     }
 
     public void GetReport()

@@ -83,6 +83,7 @@
     <Compile Include="Assets\Scripts\Checkout Related Scripts\ChoosePaymentMethod.cs" />
     <Compile Include="Assets\Scripts\Scanner.cs" />
     <Compile Include="Assets\Scripts\Menu Scripts\TipData.cs" />
+    <Compile Include="Assets\Scripts\DayoftheWeek.cs" />
     <Compile Include="Assets\Scripts\InteractionController.cs" />
     <Compile Include="Assets\Scripts\PhysicsItem.cs" />
     <Compile Include="Assets\Scripts\DayScript.cs" />
