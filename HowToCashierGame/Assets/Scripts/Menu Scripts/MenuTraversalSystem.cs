@@ -71,6 +71,11 @@ public class MenuTraversalSystem : MonoBehaviour
 
     }
 
+    public void MoveToNextDay()
+    {
+        SceneManager.LoadScene("Scene 1");
+    }
+
     public bool CheckAnyOpenSettingPanelState()
     {
         return isAnyPanelOpen;

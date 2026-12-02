@@ -2,14 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine;
 using static ChoosePaymentMethod;
+using static ChooseCustomerValidity;
 
 public class CustomerBehavior : MonoBehaviour
 {
     private Animator CustomerAnimations;
 
     public PaymentMethod paymentMethod;
+    public CustomerValidity customerValidity;
 
     public Vector3 targetPosition;
     public float moveSpeed = 1f;
@@ -18,7 +19,7 @@ public class CustomerBehavior : MonoBehaviour
     private bool isLeaving = false;
     private bool isJoiningLine = false;
 
-    private void OnAwake()
+    private void Awake()
     {
         CustomerAnimations = GetComponent<Animator>();
     }

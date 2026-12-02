@@ -9,6 +9,9 @@ public class CustomerSpawner : MonoBehaviour
 {
     public DayScript dayScript;
     public ChoosePaymentMethod choosePaymentMethod;
+    public ChooseCustomerValidity chooseCustomerValidity;
+
+    public DayoftheWeek dayoftheWeek;
 
     public GameObject[] CustomerPrefab;
 
@@ -70,10 +73,20 @@ public class CustomerSpawner : MonoBehaviour
         CustomerBehavior customerBehavior = Customer.GetComponent<CustomerBehavior>();
         customerBehavior.paymentMethod = choosePaymentMethod.ChoosePaymentType();
 
+        if (dayoftheWeek.GetDay() != GameManager.Day.Monday)
+        {
+            customerBehavior.customerValidity = chooseCustomerValidity.ChooseValidity();
+        }
+        else
+        {
+            customerBehavior.customerValidity = chooseCustomerValidity.SetCustomerValid();
+        }
+
         Vector3 MoveToPos = GetLinePosition(CurrentCustomers.Count);
         customerBehavior.JoinLine(MoveToPos, moveInSpeed);
 
         Debug.Log(Customer.name + " will pay with " + customerBehavior.paymentMethod);
+        Debug.Log(Customer.name + " Is a " + customerBehavior.customerValidity + " customer");
 
         CurrentCustomers.Add(Customer);
 

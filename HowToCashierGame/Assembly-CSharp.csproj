@@ -63,6 +63,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\RemoveLater\TutorialManager.cs" />
     <Compile Include="Assets\Scripts\Minidisplay.cs" />
+    <Compile Include="Assets\Scripts\Customer Scripts\ChooseCustomerValidity.cs" />
     <Compile Include="Assets\Scripts\Checkout Related Scripts\CardHandler.cs" />
     <Compile Include="Assets\Scripts\Sound Scripts\SoundSystem.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
@@ -74,6 +75,7 @@
     <Compile Include="Assets\Scripts\Menu Scripts\Pause System.cs" />
     <Compile Include="Assets\Scripts\RemoveLater\Tutorial Text.cs" />
     <Compile Include="Assets\Scripts\Menu Scripts\TipManager.cs" />
+    <Compile Include="Assets\Scripts\Customer Scripts\CustomerValidity.cs" />
     <Compile Include="Assets\Scripts\Menu Scripts\MenuTraversalSystem.cs" />
     <Compile Include="Assets\Scripts\Dialogue.cs" />
     <Compile Include="Assets\Scripts\Menu Scripts\Menu Pullout Script.cs" />
@@ -88,6 +90,7 @@
     <Compile Include="Assets\Scripts\PhysicsItem.cs" />
     <Compile Include="Assets\Scripts\DayScript.cs" />
     <Compile Include="Assets\Scripts\Checkout Related Scripts\CashHandler.cs" />
+    <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\ItemModel.cs" />
     <Compile Include="Assets\Scripts\CameraTransitionButton.cs" />
     <Compile Include="Assets\Scripts\Menu Scripts\SettingsScript.cs" />

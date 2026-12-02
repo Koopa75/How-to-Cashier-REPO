@@ -109,6 +109,7 @@ public class DayScript : MonoBehaviour
     public void NextDay()
     {
         advancingDay.AdvanceDay();
+        Debug.Log(advancingDay.GetDay());
     }
 
     public void GetReport()
