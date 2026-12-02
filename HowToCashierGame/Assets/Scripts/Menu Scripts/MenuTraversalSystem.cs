@@ -67,12 +67,15 @@ public class MenuTraversalSystem : MonoBehaviour
 
     public void BackToMainMenu()
     {
+        pauseState.ChangePauseState();
+        isAnyPanelOpen = false;
         SceneManager.LoadScene("Main Menu");
 
     }
 
     public void MoveToNextDay()
     {
+        isAnyPanelOpen = false;
         SceneManager.LoadScene("Scene 1");
     }
 

@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -146,6 +147,7 @@ public class InteractionController : MonoBehaviour
         ClearItems();
         checkoutBag.ResetCheckoutBag();
         cardHandler.SetHasSwiped(false);
+        cardHandler.ResetAll();
         cashHandler.ResetAll();
         removeCustomer.RemoveCustomer();
         CustomersServed++;

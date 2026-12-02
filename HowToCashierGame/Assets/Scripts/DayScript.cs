@@ -14,6 +14,7 @@ public class DayScript : MonoBehaviour
     public DayoftheWeek advancingDay;
 
     public TextMeshProUGUI dayTime;
+    public TextMeshProUGUI dayTellerText;
     public TextMeshProUGUI overallLetterGrade;
     public TextMeshProUGUI customerRankCount;
     public TextMeshProUGUI customerRankLetter;
@@ -26,6 +27,7 @@ public class DayScript : MonoBehaviour
 
     public Texture coolImage;
     public Texture proudImage;
+
 
     public AudioClip[] voiceLines;
     public AudioSource audioSource;
@@ -46,6 +48,9 @@ public class DayScript : MonoBehaviour
     public void Start()
     {
         GameOverPanel.SetActive(false);
+        dayTellerText.text = "Current Day: " + advancingDay.GetDay();
+
+        StartCoroutine(FadeOutDayTellerText());
     }
 
 
@@ -69,6 +74,22 @@ public class DayScript : MonoBehaviour
         }
         atRegister = atRegisterChecker.getIsAtRegister();
 
+    }
+
+    IEnumerator FadeOutDayTellerText()
+    {
+        float fadeTime = 3f;
+        float currentTextAlpha = dayTellerText.alpha;
+        float desiredAlpha = 0f;
+        float totalTime = 0f;
+
+        while (totalTime < fadeTime)
+        {
+            float current = Mathf.Lerp(currentTextAlpha, desiredAlpha, totalTime / fadeTime);
+            dayTellerText.alpha = current;
+            yield return new WaitForSeconds(0.02f);
+            totalTime += 0.02f;
+        }
     }
 
     public void CalcTime()

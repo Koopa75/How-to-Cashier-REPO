@@ -158,4 +158,15 @@ public class CardHandler : MonoBehaviour
         hasSwiped = didSwipe;
         customerCard.SetActive(false);
     }
+
+    public void ResetAll()
+    {
+        hasCardBeenGrabbed = false;
+        hasSwiped = false;
+        customerCard.SetActive(false);
+        grabCardButton.interactable = false;
+        grabCardButton.gameObject.SetActive(false);
+        swipCardButton.interactable = false;
+        swipCardButton.gameObject.SetActive(false);
+    }
 }

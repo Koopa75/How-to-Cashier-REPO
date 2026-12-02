@@ -10,6 +10,7 @@ public class CustomerSpawner : MonoBehaviour
     public DayScript dayScript;
     public ChoosePaymentMethod choosePaymentMethod;
     public ChooseCustomerValidity chooseCustomerValidity;
+    public PlayerController playerController;
 
     public DayoftheWeek dayoftheWeek;
 
@@ -39,9 +40,11 @@ public class CustomerSpawner : MonoBehaviour
 
     void Start()
     {
+        
         Transform NewCustomerPos = FirstInLinePosition;
         Debug.Log(FirstInLinePosition.localPosition);
         SpawnCustomer();
+        
 
     }
 
