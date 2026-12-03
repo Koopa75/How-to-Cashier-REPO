@@ -9,8 +9,7 @@ public class GameManager : MonoBehaviour
         Monday,
         Tuesday,
         Wednesday,
-        Thursday,
-        Friday
+        Thursday
     }
 
     public Day currentDay = Day.Monday;

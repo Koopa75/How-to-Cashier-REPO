@@ -7,6 +7,8 @@ public class Dialogue : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
     public GameObject MrCentImage;
+    public GameObject HappyMrCentImage;
+    public GameObject BasicMrCentImage;
     public GameObject registerScreen;
     public GameObject scanningScreen;
     public GameObject baggingScreen;
@@ -23,6 +25,9 @@ public class Dialogue : MonoBehaviour
     void Start()
     {
         textComponent.text = string.Empty;
+        MrCentImage.SetActive(true);
+        HappyMrCentImage.SetActive(false);
+        BasicMrCentImage.SetActive(false);
         StartDialogue();
     }
 
@@ -80,33 +85,91 @@ public class Dialogue : MonoBehaviour
                 audioSource.Play();
             }
 
+            if (textCount == 1)
+            {
+                MrCentImage.SetActive(false);
+                HappyMrCentImage.SetActive(true);
+            }
+
+            if(textCount == 2)
+            {
+                MrCentImage.SetActive(true);
+                HappyMrCentImage.SetActive(false);
+            }
+
+            if(textCount == 3)
+            {
+                MrCentImage.SetActive(false);
+                HappyMrCentImage.SetActive(true);
+            }
+
+            if (textCount == 4)
+            {
+                MrCentImage.SetActive(true);
+                HappyMrCentImage.SetActive(false);
+            }
+
+            if (textCount == 5)
+            {
+                MrCentImage.SetActive(false);
+                BasicMrCentImage.SetActive(true);
+            }
+
+            if (textCount == 6)
+            {
+                MrCentImage.SetActive(true);
+                BasicMrCentImage.SetActive(false);
+            }
+
             if (textCount == 7)
             {
                 registerScreen.SetActive(true);
+                MrCentImage.SetActive(false);
+                BasicMrCentImage.SetActive(true);
+                MrCentImage.SetActive(false);
             }
             else if (textCount == 8)
             {
                 registerScreen.SetActive(false);
                 scanningScreen.SetActive(true);
+                BasicMrCentImage.SetActive(false);
+                MrCentImage.SetActive(true);
             }
-            else if(textCount == 9)
+            else if (textCount == 9)
             {
                 scanningScreen.SetActive(false);
                 baggingScreen.SetActive(true);
+                BasicMrCentImage.SetActive(true);
+                MrCentImage.SetActive(false);
             }
-            else if(textCount == 10)
+            else if (textCount == 10)
             {
                 baggingScreen.SetActive(false);
                 checkoutScreen.SetActive(true);
+                BasicMrCentImage.SetActive(false);
+                MrCentImage.SetActive(true);
             }
-            else if(textCount == 11)
+            else if (textCount == 11)
             {
                 checkoutScreen.SetActive(false);
                 settingsScreen.SetActive(true);
+                BasicMrCentImage.SetActive(true);
+                MrCentImage.SetActive(false);
             }
-            else if(textCount == 12)
+            else if (textCount == 12)
             {
                 settingsScreen.SetActive(false);
+                HappyMrCentImage.SetActive(true);
+                BasicMrCentImage.SetActive(false);
+            }
+            else if (textCount == 13) {
+                HappyMrCentImage.SetActive(false);
+                MrCentImage.SetActive(true);
+            }
+            else if (textCount == 14)
+            {
+                HappyMrCentImage.SetActive(true);
+                MrCentImage.SetActive(false);
             }
                 StartCoroutine(TypeLine());
         }

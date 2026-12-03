@@ -12,19 +12,39 @@ public class DayScript : MonoBehaviour
 {
     public PlayerController atRegisterChecker;
     public InteractionController customerCountRetrieve;
+    public RejectCustomerSystem getWrongRejectCount;
+    public GradeTracker sendGrade;
     public DayoftheWeek advancingDay;
     public CardHandler cardHandler;
     public CashHandler cashHandler;
 
+    public TextMeshProUGUI day2Text;
+    public TextMeshProUGUI day3Text;
     public TextMeshProUGUI dayTime;
     public TextMeshProUGUI dayTellerText;
+    
     public TextMeshProUGUI overallLetterGrade;
     public TextMeshProUGUI customerRankCount;
     public TextMeshProUGUI customerRankLetter;
+    public TextMeshProUGUI averageCustomerTime;
+    public TextMeshProUGUI averageRankLetter;
+    public TextMeshProUGUI wrongRejectCount;
+    public TextMeshProUGUI wrongRejectsGrade;
+    
     public TextMeshProUGUI MrCentMessage;
     public GameObject GameOverPanel;
+    public GameObject Day2Panel;
+    public GameObject Day3Panel;
+
+    public GameObject nextDayButton;
+    public GameObject viewReportButton;
+
     public RawImage MrCentReactionImage;
     public int dayTimer = 300;
+
+    public string[] lines;
+    public float textSpeed;
+    private int index;
 
     private bool hasAdvancedDay = false;
 
@@ -37,10 +57,21 @@ public class DayScript : MonoBehaviour
 
     public AudioSource musicSource;
 
+    public bool hasGottenReport = false;
+
     private float Timer = 0;
     public bool isDayOver = false;
     public bool atRegister = false;
-    int finalCustomerCount = 0;
+    public int finalCustomerCount = 0;
+    public float customerAverage = 0;
+    public int rejectedGoodCustomers = 0;
+    public int sCount = 0;
+    public int aCount = 0;
+    public int bCount = 0;
+    public int cCount = 0;
+    public int dCount = 0;
+    public int fCount = 0;
+
 
 
     public static DayScript instance;
@@ -50,8 +81,34 @@ public class DayScript : MonoBehaviour
 
     public void Start()
     {
+        day2Text.text = string.Empty;
+        day3Text.text = string.Empty;
         GameOverPanel.SetActive(false);
-        dayTellerText.text = "Current Day: " + advancingDay.GetDay();
+        Day2Panel.SetActive(false);
+        Day3Panel.SetActive(false);
+        sCount = 0;
+        aCount = 0;
+        bCount = 0;
+        cCount = 0;
+        dCount = 0;
+        fCount = 0;
+        finalCustomerCount = 0;
+        rejectedGoodCustomers = 0;
+        customerAverage = 0;
+
+    dayTellerText.text = "Current Day: " + advancingDay.GetDay();
+        if(advancingDay.GetDay() == GameManager.Day.Tuesday)
+        {
+            Day2Panel.SetActive(true);
+            StartDay2Text();
+        }
+
+        else if(advancingDay.GetDay() == GameManager.Day.Wednesday)
+        {
+            Day3Panel.SetActive(true);
+            Day2Panel.SetActive(false);
+            StartDay3Text();
+        }
 
         StartCoroutine(FadeOutDayTellerText());
     }
@@ -75,6 +132,7 @@ public class DayScript : MonoBehaviour
 
             CheckIfDayIsOver();
         }
+
         atRegister = atRegisterChecker.getIsAtRegister();
 
     }
@@ -93,6 +151,73 @@ public class DayScript : MonoBehaviour
             yield return new WaitForSeconds(0.02f);
             totalTime += 0.02f;
         }
+    }
+
+    void NextLine()
+    {
+        if (Day2Panel.activeSelf)
+        {
+            if(index < 5)
+            {
+                index++;
+                day2Text.text = string.Empty;
+                StartCoroutine(TypeLine());
+            }
+            else
+            {
+                Day2Panel.SetActive(false);
+            }
+        }
+
+        else if (Day3Panel.activeSelf)
+        {
+            if(index < 9)
+            {
+                index++;
+                day3Text.text = string.Empty;
+                StartCoroutine(TypeLine());
+            }
+            else
+            {
+                Day3Panel.SetActive(false);
+            }
+        }
+    }
+
+    void StartDay2Text()
+    {
+        index = 0;
+
+        StartCoroutine(TypeLine());
+    }
+
+    void StartDay3Text()
+    {
+        index = 6;
+        StartCoroutine(TypeLine());
+    }
+
+    IEnumerator TypeLine()
+    {
+        if (Day2Panel.activeSelf)
+        {
+            foreach (char c in lines[index].ToCharArray())
+            {
+                day2Text.text += c;
+                yield return new WaitForSeconds(textSpeed);
+            }
+        }
+
+        else if (Day3Panel.activeSelf)
+        {
+            foreach (char c in lines[index].ToCharArray())
+            {
+                day3Text.text += c;
+                yield return new WaitForSeconds(textSpeed);
+            }
+        }
+        yield return new WaitForSeconds(2f);
+        NextLine();
     }
 
     public void CalcTime()
@@ -121,16 +246,30 @@ public class DayScript : MonoBehaviour
         {
             dayTime.gameObject.SetActive(false);
             GameOverPanel.SetActive(true);
+            if(advancingDay.GetDay() == GameManager.Day.Thursday)
+            {
+                nextDayButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                nextDayButton.gameObject.SetActive(true);
+                viewReportButton.gameObject.SetActive(false);
+            }
+
             isDayOver = true;
             cardHandler.ResetAll();
             cashHandler.ResetAll();
+            if (!hasGottenReport)
+            {
+                GetReport();
+                hasGottenReport = true;
+            }
             if (!hasAdvancedDay)
             {
 
                 NextDay();
                 hasAdvancedDay = true;
             }
-            GetReport();
         }
     }
 
@@ -149,77 +288,215 @@ public class DayScript : MonoBehaviour
 
     private IEnumerator UpdateReport()
     {
-        int finalScore = 0;
+        rejectedGoodCustomers = getWrongRejectCount.GetWronglyRejected();
         for (int i = 1; i <= finalCustomerCount; i++)
         {
             customerRankCount.SetText("Customers Served: " + i);
             yield return new WaitForSeconds(0.3f);
         }
-        if(finalCustomerCount == 0)
+        if (finalCustomerCount == 0)
         {
             customerRankLetter.SetText("F");
+            fCount++;
         }
-        else if(finalCustomerCount >= 1 && finalCustomerCount <= 2)
+        else if (finalCustomerCount >= 1 && finalCustomerCount <= 2)
         {
             customerRankLetter.SetText("D");
-            finalScore += 1;
+            dCount++;
         }
-        else if(finalCustomerCount >= 3 && finalCustomerCount <= 4)
+        else if (finalCustomerCount >= 3 && finalCustomerCount <= 4)
         {
             customerRankLetter.SetText("C");
-            finalScore += 2;
+            cCount++;
         }
-        else if(finalCustomerCount >= 5 && finalCustomerCount <= 7)
+        else if (finalCustomerCount >= 5 && finalCustomerCount <= 7)
         {
             customerRankLetter.SetText("B");
-            finalScore += 3;
+            bCount++;
         }
-        else if(finalCustomerCount >= 8 && finalCustomerCount <= 10)
+        else if (finalCustomerCount >= 8 && finalCustomerCount <= 10)
         {
             customerRankLetter.SetText("A");
-            finalScore += 4;
+            aCount++;
         }
         else
         {
             customerRankLetter.SetText("S");
-            finalScore += 5;
+            sCount++;
+        }
+
+        averageCustomerTime.SetText("Average Time Per Customer: ");
+
+        if (finalCustomerCount == 0)
+        {
+            averageCustomerTime.SetText("Average Time Per Customer: 0");
+            averageRankLetter.SetText("F");
+            fCount++;
+        }
+        else
+        {
+            customerAverage = dayTimer / finalCustomerCount;
+            if (customerAverage == 300)
+            {
+                averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
+                averageRankLetter.SetText("D");
+                dCount++;
+
+            }
+            else if (customerAverage < 300 && customerAverage > 75)
+            {
+                averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
+                averageRankLetter.SetText("C");
+                cCount++;
+            }
+            else if (customerAverage < 75 && customerAverage > 42.9)
+            {
+                averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
+                averageRankLetter.SetText("B");
+                bCount++;
+            }
+            else if (customerAverage == 30)
+            {
+                averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
+                averageRankLetter.SetText("A");
+                aCount++;
+            }
+            else
+            {
+                averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
+                averageRankLetter.SetText("S");
+                sCount++;
+            }
+        }
+
+        if (finalCustomerCount == 0)
+        {
+            wrongRejectCount.SetText("Paying Customers Rejected: " + rejectedGoodCustomers);
+            wrongRejectsGrade.SetText("F");
+        }
+
+        else
+        {
+            for (int i = 1; i <= rejectedGoodCustomers; i++)
+            {
+                wrongRejectCount.SetText("Paying Customers Rejected: " + i);
+                yield return new WaitForSeconds(0.3f);
+            }
+        }
+
+        if(rejectedGoodCustomers > 4 || finalCustomerCount == 0)
+        {
+            wrongRejectCount.SetText("Paying Customers Rejected: " + rejectedGoodCustomers);
+            wrongRejectsGrade.SetText("F");
+            fCount++;
+        }
+
+        else if (finalCustomerCount == 1 || rejectedGoodCustomers == 4)
+        {
+            wrongRejectsGrade.SetText("D");
+            dCount++;
+        }
+
+        else if (rejectedGoodCustomers == 3)
+        {
+            wrongRejectsGrade.SetText("C");
+            cCount++;
+        }
+
+        else if (rejectedGoodCustomers == 2)
+        {
+            wrongRejectsGrade.SetText("B");
+            bCount++;
+        }
+
+        else if (rejectedGoodCustomers == 1)
+        {
+            wrongRejectsGrade.SetText("A");
+            aCount++;
+        }
+
+        else
+        {
+            wrongRejectsGrade.SetText("S");
+            sCount++;
         }
 
         overallLetterGrade.SetText("Rank:");
+        Debug.Log(fCount);
 
-        for (int i = 0; i <= finalScore; i++)
+        if(fCount == 3)
         {
-            switch (i)
-            {
-                case 0: overallLetterGrade.SetText("Rank: F"); break;
-                case 1: overallLetterGrade.SetText("Rank: D"); break;
-                case 2: overallLetterGrade.SetText("Rank: C"); break;
-                case 3: overallLetterGrade.SetText("Rank: B"); break;
-                case 4: overallLetterGrade.SetText("Rank: A"); break;
-                case 5: overallLetterGrade.SetText("Rank: S"); break;
-            }
-
-            yield return new WaitForSeconds(0.5f);
+            overallLetterGrade.SetText("Rank: F");
         }
 
-        if(overallLetterGrade.text == "Rank: F")
+        else if (dCount == 3)
+        {
+            overallLetterGrade.SetText("Rank: D+");
+        }
+
+        else if (dCount == 2)
+        {
+            overallLetterGrade.SetText("Rank: D");
+        }
+
+        else if (cCount == 2)
+        {
+            overallLetterGrade.SetText("Rank: C");
+        }
+
+        else if (cCount == 3)
+        {
+            overallLetterGrade.SetText("Rank: C+");
+        }
+
+        else if (bCount == 2)
+        {
+            overallLetterGrade.SetText("Rank: B");
+        }
+
+        else if (bCount == 3)
+        {
+            overallLetterGrade.SetText("Rank: B+");
+        }
+
+        else if (aCount == 2)
+        {
+            overallLetterGrade.SetText("Rank: A");
+        }
+
+        else if(aCount == 3)
+        {
+            overallLetterGrade.SetText("Rank: A+");
+        }
+
+        else if (sCount == 2)
+        {
+            overallLetterGrade.SetText("Rank: S");
+        }
+
+        else if (sCount == 3)
+        {
+            overallLetterGrade.SetText("Rank: S+");
+        }
+
+        if (overallLetterGrade.text == "Rank: F")
         {
             MrCentMessage.SetText("Not even one customer served? Ouch.");
             audioSource.clip = voiceLines[0];
             audioSource.Play();
         }
 
-        else if(overallLetterGrade.text == "Rank: D")
+        else if (overallLetterGrade.text == "Rank: D" || overallLetterGrade.text == "Rank: D+")
         {
             MrCentMessage.SetText("Not a great day.");
             audioSource.clip = voiceLines[1];
             audioSource.Play();
         }
 
-        else if (overallLetterGrade.text == "Rank: C" || overallLetterGrade.text == "Rank: B")
+        else if (overallLetterGrade.text == "Rank: C" || overallLetterGrade.text == "Rank: B" || overallLetterGrade.text == "Rank: C+" || overallLetterGrade.text == "B+")
         {
             MrCentReactionImage.texture = coolImage;
-            if(overallLetterGrade.text == "Rank: C")
+            if (overallLetterGrade.text == "Rank: C" || overallLetterGrade.text == "Rank: C+")
             {
                 MrCentMessage.SetText("Not bad! Not bad at all!");
                 audioSource.clip = voiceLines[2];
@@ -233,10 +510,10 @@ public class DayScript : MonoBehaviour
             }
         }
 
-        else if (overallLetterGrade.text == "Rank: A" || overallLetterGrade.text == "Rank: S")
+        else if (overallLetterGrade.text == "Rank: A" || overallLetterGrade.text == "Rank: S" || overallLetterGrade.text == "Rank: A+" || overallLetterGrade.text == "S+")
         {
             MrCentReactionImage.texture = proudImage;
-            if(overallLetterGrade.text == "A")
+            if (overallLetterGrade.text == "Rank: A")
             {
                 MrCentMessage.SetText("Way to go superstar!");
                 audioSource.clip = voiceLines[4];
@@ -248,12 +525,18 @@ public class DayScript : MonoBehaviour
                 audioSource.Play();
                 MrCentMessage.SetText("You've made this currency so proud!");
             }
-        } 
+        }
+        sendGrade.addDayGrade(overallLetterGrade.text);
 
     }
 
     public bool GetIsDayOver()
     {
         return isDayOver;
+    }
+
+    public void finalResults()
+    {
+        sendGrade.finalGrade();
     }
 }

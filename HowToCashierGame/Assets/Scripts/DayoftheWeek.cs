@@ -6,7 +6,7 @@ public class DayoftheWeek : MonoBehaviour
     {
         GameManager.Instance.currentDay++;
 
-        if ((int)GameManager.Instance.currentDay > 4)
+        if ((int)GameManager.Instance.currentDay > 3)
         {
             GameManager.Instance.currentDay = GameManager.Day.Monday;
         }
