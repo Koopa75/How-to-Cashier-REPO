@@ -15,6 +15,8 @@ public class InteractionController : MonoBehaviour
     public CardHandler cardHandler;
     public CashHandler cashHandler;
     public CustomerDialougeScript customerSpeech;
+    public RejectCustomerSystem rejectCustomerSystem;
+    public DayoftheWeek dayoftheWeek;
 
 
     public AudioSource checkoutSound;
@@ -87,6 +89,21 @@ public class InteractionController : MonoBehaviour
         UpdateCost();
     }
 
+    public void ClearAllItems() 
+    {
+
+        for (int i = itemsparent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(itemsparent.GetChild(i).gameObject);
+     
+        }
+
+        itemList.Clear();
+        totalItems = 0;
+        UpdateCost();
+
+    }
+
     public void UpdateCost()
     {
         int _total = 0;
@@ -145,6 +162,25 @@ public class InteractionController : MonoBehaviour
             }
         }
         ClearItems();
+        if (dayoftheWeek.GetDay() != GameManager.Day.Monday)
+        {
+            rejectCustomerSystem.SetRejectButtonState(false);
+        }
+        checkoutBag.ResetCheckoutBag();
+        cardHandler.SetHasSwiped(false);
+        cardHandler.ResetAll();
+        cashHandler.ResetAll();
+        removeCustomer.RemoveCustomer();
+        CustomersServed++;
+        CustomersServedText.SetText("Customers Served: " + CustomersServed);
+
+        StartCoroutine(ItemSpawnCountdown(1.5f));
+        UpdateCost();
+    }
+
+    public void CheckoutInvalidCustomer()
+    {
+        ClearAllItems();
         checkoutBag.ResetCheckoutBag();
         cardHandler.SetHasSwiped(false);
         cardHandler.ResetAll();

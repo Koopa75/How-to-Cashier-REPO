@@ -7,6 +7,7 @@ public class SoundSystem : MonoBehaviour
     public Slider MusicVolumeSlider;
     public Slider MasterVolumeSlider;
     public Slider SoundEffectVolumeSlider;
+    public Slider DialougeVolumeSlider;
     void Start()
     {
         
@@ -31,5 +32,10 @@ public class SoundSystem : MonoBehaviour
     public float CheckSoundEffectSliderValue()
     {
         return SoundEffectVolumeSlider.value;
+    }
+
+    public float CheckDialougeSliderValue()
+    {
+        return DialougeVolumeSlider.value;
     }
 }

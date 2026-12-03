@@ -3,19 +3,34 @@ using UnityEngine;
 public class ChooseCustomerValidity : MonoBehaviour
 {
     private CustomerSpawner currentCustomerValidity;
+    public DayoftheWeek dayoftheWeek;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public CustomerValidity ChooseValidity()
     {
 
         int validOrNot = Random.Range(0, 10);
-        if(validOrNot < 2)
+        if (dayoftheWeek.GetDay() != GameManager.Day.Wednesday)
         {
-            return CustomerValidity.Valid;
+            if (validOrNot < 7)
+            {
+                return CustomerValidity.Valid;
+            }
+            else
+            {
+                return CustomerValidity.Invalid;
+            }
         }
         else
         {
-            return CustomerValidity.Invalid;
+            if (validOrNot < 5)
+            {
+                return CustomerValidity.Valid;
+            }
+            else
+            {
+                return CustomerValidity.Invalid;
+            }
         }
     }
 

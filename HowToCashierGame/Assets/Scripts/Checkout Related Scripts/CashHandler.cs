@@ -132,7 +132,14 @@ public class CashHandler : MonoBehaviour
         {
             if (HasNotCreatedStack)
             {
-                CreateCashStack();
+                if (customerSpawner.GetCurrentCustomerValidity() == CustomerValidity.Valid) {
+                    CreateCashStack(0);
+                }
+                else
+                {
+                    CreateCashStack(GetInvalidVariable());
+                }
+
             }
 
             grabCashButton.interactable = true;
@@ -140,7 +147,19 @@ public class CashHandler : MonoBehaviour
         }
     }
 
-    public void CreateCashStack()
+    public float GetInvalidVariable()
+    {
+        float invalidVariable = UnityEngine.Random.Range(11, 20);
+        if(invalidVariable - totalPrice < 0)
+        {
+            while (invalidVariable - totalPrice < 0)
+            {
+                invalidVariable += 1;
+            }
+        }
+        return invalidVariable;
+    }
+    public void CreateCashStack(float InvalidChanger)
     {
         if (totalPrice < 10)
         {
@@ -151,7 +170,7 @@ public class CashHandler : MonoBehaviour
                 CashHolder);
 
             CashObjects.Add(cashItem);
-            givenPrice = 10f;
+            givenPrice = 10f - InvalidChanger;
         }
         else if (totalPrice >= 10 && totalPrice < 20)
         {
@@ -166,7 +185,7 @@ public class CashHandler : MonoBehaviour
                 CashObjects.Add(cashItem);
             }
 
-            givenPrice = 20f;
+            givenPrice = 20f - InvalidChanger;
         }
         else if (totalPrice >= 20 && totalPrice < 30)
         {
@@ -181,7 +200,7 @@ public class CashHandler : MonoBehaviour
                 CashObjects.Add(cashItem);
             }
 
-            givenPrice = 30f;
+            givenPrice = 30f - InvalidChanger;
         }
         else if (totalPrice >= 30 && totalPrice < 40)
         {
@@ -196,7 +215,7 @@ public class CashHandler : MonoBehaviour
                 CashObjects.Add(cashItem);
             }
 
-            givenPrice = 40f;
+            givenPrice = 40f - InvalidChanger;
         }
         else if (totalPrice >= 40 && totalPrice < 50)
         {
@@ -211,7 +230,7 @@ public class CashHandler : MonoBehaviour
                 CashObjects.Add(cashItem);
             }
 
-            givenPrice = 50f;
+            givenPrice = 50f - InvalidChanger;
         }
         else
         {
@@ -226,9 +245,9 @@ public class CashHandler : MonoBehaviour
                 CashObjects.Add(cashItem);
             }
 
-            givenPrice = totalPrice + 10f;
+            givenPrice = totalPrice + 10f - InvalidChanger;
         }
-
+        Debug.Log("Total Price: " + givenPrice);
         givenCashText.gameObject.SetActive(true);
         givenCashText.text = "$" + givenPrice.ToString("F2");
 
@@ -238,6 +257,8 @@ public class CashHandler : MonoBehaviour
 
         HasNotCreatedStack = false;
     }
+
+
 
     public void RemoveCashStack()
     {

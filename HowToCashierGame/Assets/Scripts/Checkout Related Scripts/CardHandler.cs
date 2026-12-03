@@ -18,6 +18,10 @@ public class CardHandler : MonoBehaviour
     public ChoosePaymentMethod choosePaymentMethod;
     public CustomerSpawner customerSpawner;
 
+    public AudioSource validSoundEffect;
+    public AudioSource InvalidSoundEffect;
+    public SoundSystem soundSystem;
+
     private bool hasCardBeenGrabbed = false;
     private bool hasSwiped = false;
 
@@ -110,6 +114,16 @@ public class CardHandler : MonoBehaviour
         Vector3 newCardPos = StartSwipePosition.position;
         customerCard.transform.position = newCardPos;
         StartCoroutine(StartCardSwipeMove());
+        /*
+        if (customerSpawner.GetCurrentCustomerValidity() == CustomerValidity.Valid)
+        {
+          
+        }
+        else
+        {
+
+        }
+        */
 
 
     }
@@ -139,11 +153,23 @@ public class CardHandler : MonoBehaviour
 
             yield return null;
         }
+        validSoundEffect.volume = soundSystem.CheckSoundEffectSliderValue() * soundSystem.CheckMasterSliderValue();
+        InvalidSoundEffect.volume = soundSystem.CheckSoundEffectSliderValue() * soundSystem.CheckMasterSliderValue();
+        if (customerSpawner.GetCurrentCustomerValidity() == CustomerValidity.Valid)
+        {
+            validSoundEffect.Play();
+        }
+        else
+        {
+            InvalidSoundEffect.Play();
+        }
         yield return new WaitForSeconds(0.3f);
         Vector3 returnToOrigPosition = originalCardPos;
         customerCard.transform.position = returnToOrigPosition;
         hasSwiped = true;
+
         InteractionController.instance.UpdateCost();
+        
         DisableCardSwipeButton();
     }
 

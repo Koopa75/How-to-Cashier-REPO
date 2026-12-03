@@ -76,6 +76,7 @@ public class CustomerSpawner : MonoBehaviour
         CustomerBehavior customerBehavior = Customer.GetComponent<CustomerBehavior>();
         customerBehavior.paymentMethod = choosePaymentMethod.ChoosePaymentType();
 
+        
         if (dayoftheWeek.GetDay() != GameManager.Day.Monday)
         {
             customerBehavior.customerValidity = chooseCustomerValidity.ChooseValidity();
@@ -84,6 +85,7 @@ public class CustomerSpawner : MonoBehaviour
         {
             customerBehavior.customerValidity = chooseCustomerValidity.SetCustomerValid();
         }
+        
 
         Vector3 MoveToPos = GetLinePosition(CurrentCustomers.Count);
         customerBehavior.JoinLine(MoveToPos, moveInSpeed);
@@ -182,12 +184,26 @@ public class CustomerSpawner : MonoBehaviour
 
     public PaymentMethod GetCurrentCustomerPaymentMethod()
     {
+        /*
         if (CurrentCustomers.Count == 0)
         {
             return PaymentMethod.Card;
         }
+        */
 
         return CurrentCustomers[0].GetComponent<CustomerBehavior>().paymentMethod;
+    }
+
+    public CustomerValidity GetCurrentCustomerValidity()
+    {
+        /*
+        if (CurrentCustomers.Count == 0)
+        {
+            return PaymentMethod.Card;
+        }
+        */
+
+        return CurrentCustomers[0].GetComponent<CustomerBehavior>().customerValidity;
     }
 
 

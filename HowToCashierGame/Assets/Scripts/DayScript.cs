@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.Hierarchy;
 using Unity.VisualScripting;
@@ -12,6 +13,8 @@ public class DayScript : MonoBehaviour
     public PlayerController atRegisterChecker;
     public InteractionController customerCountRetrieve;
     public DayoftheWeek advancingDay;
+    public CardHandler cardHandler;
+    public CashHandler cashHandler;
 
     public TextMeshProUGUI dayTime;
     public TextMeshProUGUI dayTellerText;
@@ -116,10 +119,14 @@ public class DayScript : MonoBehaviour
     {
         if (dayTimer == 0)
         {
+            dayTime.gameObject.SetActive(false);
             GameOverPanel.SetActive(true);
             isDayOver = true;
+            cardHandler.ResetAll();
+            cashHandler.ResetAll();
             if (!hasAdvancedDay)
             {
+
                 NextDay();
                 hasAdvancedDay = true;
             }
