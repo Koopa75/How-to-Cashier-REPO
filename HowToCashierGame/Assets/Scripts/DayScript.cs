@@ -335,27 +335,27 @@ public class DayScript : MonoBehaviour
         }
         else
         {
-            customerAverage = dayTimer / finalCustomerCount;
-            if (customerAverage == 300)
+            customerAverage = ((float) dayTimer / (float)finalCustomerCount);
+            if (customerAverage == 300f)
             {
                 averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
                 averageRankLetter.SetText("D");
                 dCount++;
 
             }
-            else if (customerAverage < 300 && customerAverage > 75)
+            else if (customerAverage < 300f && customerAverage > 75f)
             {
                 averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
                 averageRankLetter.SetText("C");
                 cCount++;
             }
-            else if (customerAverage < 75 && customerAverage > 42.9)
+            else if (customerAverage < 75f && customerAverage > 42.9f)
             {
                 averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
                 averageRankLetter.SetText("B");
                 bCount++;
             }
-            else if (customerAverage == 30)
+            else if (customerAverage == 30f)
             {
                 averageCustomerTime.SetText("Average Time Per Customer: " + customerAverage);
                 averageRankLetter.SetText("A");

@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class RejectCustomerSystem : MonoBehaviour
 {
     public CustomerSpawner customerSpawner;
+    public CashHandler cashHandler;
     public InteractionController interactionController;
     public DayoftheWeek dayoftheWeek;
 
@@ -58,6 +59,9 @@ public class RejectCustomerSystem : MonoBehaviour
         randomPitch /= 10;
         rejectedCustomerSoundEffect.pitch = randomPitch;
         rejectedCustomerSoundEffect.Play();
+
+        cashHandler.RemoveCashStack();
+        cashHandler.ResetAll();
 
         StartCoroutine(EnableRejectButton());
 

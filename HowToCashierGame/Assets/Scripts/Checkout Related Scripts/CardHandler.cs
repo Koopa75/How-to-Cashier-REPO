@@ -1,8 +1,5 @@
 using System.Collections;
-using UnityEditor.UI;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 using static ChoosePaymentMethod;
 
 public class CardHandler : MonoBehaviour
